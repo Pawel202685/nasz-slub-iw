@@ -357,7 +357,7 @@ body{font-size:16px}
 <main>
 <section class="band" id="chwile"><div class="in">
 <div class="kt"><div><h2>Zanim zobaczycie cały film</h2>
-<p>Film i teledysk są w montażu. To kilka krótkich chwil z naszego dnia. Kliknij, żeby zobaczyć je na całym ekranie. Cztery mają też dźwięk, te z głośnikiem.</p></div><button type="button" class="pz">Zatrzymaj filmy</button></div>
+<p>Film jest w montażu. To kilka krótkich chwil z naszego dnia. Kliknij, żeby zobaczyć je na całym ekranie. Cztery mają też dźwięk, te z głośnikiem.</p></div><button type="button" class="pz">Zatrzymaj filmy</button></div>
 <div class="kl">
 <button type="button" class="d" data-k="welon" data-t="Welon kontra marynarka" aria-label="Iza macha białym welonem, a Wojtek marynarką, między nimi niebieskie Camaro"><video muted loop playsinline preload="none" poster="klipy/welon_s.webp" data-src="klipy/welon_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Welon kontra marynarka</span></button>
 <button type="button" class="d" data-k="kuba" data-t="„Masz mi coś do powiedzenia?”" aria-label="Iza w sukni ślubnej opowiada o zaręczynach i śmieje się (z dźwiękiem)"><video muted loop playsinline preload="none" poster="klipy/kuba_s.webp" data-src="klipy/kuba_s.mp4" aria-hidden="true" tabindex="-1"></video><span>„Masz mi coś do powiedzenia?”<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span></button>
@@ -376,7 +376,7 @@ body{font-size:16px}
 <h2>Filmy</h2>
 <div class="fg">
 <div><span class="kf"><img src="film/caly.webp" width="1400" height="788" alt="Iza i Wojtek na moście o zmierzchu" loading="lazy"><span class="wm">w montażu</span></span><h3>Film</h3><p>Nasz dzień od porannych przygotowań po nocną zabawę. Z przysięgą, życzeniami i pierwszym tańcem.</p></div>
-<div><span class="kf"><img src="film/teledysk.webp" width="1400" height="788" alt="Iza macha welonem, Wojtek marynarką, między nimi Camaro" loading="lazy"><span class="wm">w montażu</span></span><h3>Teledysk</h3><p>Cały dzień w kilka minut, w rytmie muzyki.</p></div>
+<a href="https://youtu.be/h1wtCwnXoVk" data-yt="h1wtCwnXoVk" target="_blank" rel="noopener"><span class="kf"><img src="film/teledysk.webp" width="1400" height="788" alt="Iza macha welonem, Wojtek marynarką, między nimi Camaro" loading="lazy"><span class="play"></span></span><h3>Teledysk</h3><span class="cs">1:02</span><p>Przysięga Wojtka i cały nasz dzień w jedną minutę.</p></a>
 <a href="https://youtu.be/lFauVONs5co" data-yt="lFauVONs5co" target="_blank" rel="noopener"><span class="kf"><img src="film/minuta.webp" width="1400" height="788" alt="Iza na masce Camaro, widok z góry" loading="lazy"><span class="play"></span></span><h3>Rolka</h3><span class="cs">0:52</span><p>Cały nasz dzień w niecałą minutę.</p></a>
 </div>
 </div></section>
@@ -797,7 +797,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const cicho = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* browsers may keep an old copy of this page for a few minutes: compare the version number and reload once */
-const WERSJA = '619ac721de';
+const WERSJA = '6909282f7b';
 const nowsza = async () => {
   try {
     const r = await fetch('wersja.txt?' + Date.now(), {cache: 'no-store'});
