@@ -228,6 +228,7 @@ a:hover .play{background:var(--pink);color:#fff}
 .fn p{margin-top:6px;max-width:62ch;color:#dbe6f7}
 .fn+.fn{margin-top:14px}
 .fn form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.fl{display:flex;flex-wrap:wrap;gap:10px 12px}
 .fn label{flex-basis:100%;font-weight:600}
 .fn input{width:200px;min-height:48px;padding:0 20px;border:1px solid #fff;border-radius:999px;background:#fff;color:var(--ink);font:inherit}
 #wk:empty{display:none}
@@ -1030,8 +1031,8 @@ body{font-size:16px}
 <button type="button" data-r="noc" data-f="foto/6722.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6722.webp" width="2048" height="1365" alt="Iza i Wojtek wśród światełek" loading="lazy" decoding="async"></button>
 <button type="button" data-r="noc" data-f="foto/6734b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6734b.webp" width="2048" height="1365" alt="Czoło przy czole na koniec nocy" loading="lazy" decoding="async"></button>
 </div>
-<div class="fn"><div><h3>Zdjęcia po retuszu</h3><p>Wszystkie wybrane i wyretuszowane zdjęcia są w galerii Photonesto. Hasło dostaniecie od nas.</p></div><a class="btn on" href="https://photo-nina.photonesto.com/g/slub-iza-i-wojciech" target="_blank" rel="noopener">Otwórz galerię</a></div><div class="fn"><div><h3>Zobacz wszystkie zdjęcia</h3><p>Pełny zestaw bez retuszu otwiera się po wpisaniu hasła. Dostaniecie je od nas.</p><p id="wk" role="status"></p></div>
-<form id="wf" data-s="x867GkV4bX+nMb6u7iENdw==" data-i="SyfOWe5TkXnsmv1B" data-c="DG9xx4GpzOkBn0llmlkbHcwxlFNCYO5KJGdqQDDSnZnWO/VVRpG0jJQAQdEtwoj1" data-n="900000"><label for="wh">Hasło</label><input id="wh" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="btn on">Otwórz</button></form></div>
+<div class="fn"><div><h3>Zdjęcia po retuszu</h3><p>Wszystkie wybrane i wyretuszowane zdjęcia są w galerii Photonesto. Hasło dostaniecie od nas.</p></div><a class="btn on" href="https://photo-nina.photonesto.com/g/slub-iza-i-wojciech" target="_blank" rel="noopener">Otwórz galerię</a></div><div class="fn"><div><h3>Zobacz wszystkie zdjęcia</h3><p>Pełny zestaw bez retuszu oraz wszystkie zdjęcia czarno-białe. Otwierają się po wpisaniu hasła. Dostaniecie je od nas.</p><p id="wk" role="status"></p></div>
+<form id="wf" data-s="f3+aEsSii1tvMv78XZxQew==" data-i="OT1bNUqDvRqgFtRR" data-c="NEAQeBSbrDuj/GfReBgW8y2tD24SnwJcNubIzHXBsODBC9PwhhJWLJK6rqlQBv6Sl2WBo9FHzcg5JupxEL01oTd7yDN6xuRK0vIf5G8PBFZ7" data-n="900000"><label for="wh">Hasło</label><input id="wh" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="btn on">Otwórz</button></form></div>
 </div></section>
 </main>
 
@@ -1063,7 +1064,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const cicho = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* browsers may keep an old copy of this page for a few minutes: compare the version number and reload once */
-const WERSJA = '1923e1db29';
+const WERSJA = 'c0c3f56bd3';
 const nowsza = async () => {
   try {
     const r = await fetch('wersja.txt?' + Date.now(), {cache: 'no-store'});
@@ -1202,16 +1203,22 @@ if (wf) wf.addEventListener('submit', async e => {
     const surowe = await crypto.subtle.importKey('raw', new TextEncoder().encode(pole.value.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
     const klucz = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: bajty(d.s), iterations: +d.n}, surowe, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
     const adres = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: bajty(d.i)}, klucz, bajty(d.c)));
-    if (!adres.startsWith('https://')) throw new Error('adres');
-    const a = document.createElement('a');
-    a.className = 'btn on';
-    a.href = adres;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'Przejdź do wszystkich zdjęć';
-    wf.replaceWith(a);
+    const adresy = adres.split(' ');
+    if (!adresy.every(x => x.startsWith('https://'))) throw new Error('adres');
+    const guziki = document.createElement('div');
+    guziki.className = 'fl';
+    adresy.forEach((x, n) => {
+      const a = document.createElement('a');
+      a.className = 'btn on';
+      a.href = x;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = n ? 'Czarno-białe' : 'Wszystkie bez retuszu';
+      guziki.append(a);
+    });
+    wf.replaceWith(guziki);
     opis.textContent = 'Hasło się zgadza.';
-    a.focus();
+    guziki.firstChild.focus();
   } catch (blad) {
     opis.textContent = 'To hasło nie pasuje. Sprawdź je i spróbuj jeszcze raz.';
     guzik.disabled = false;
