@@ -95,14 +95,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* films */
 .fi{background:var(--blue);color:#fff}
-.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(22px,2.6vw,36px)}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(22px,2.6vw,36px)}
 .fg>*{display:block;color:inherit;text-decoration:none}
-.fg>:first-child{grid-column:1/-1;display:grid;grid-template:1fr auto auto auto 1fr/repeat(3,minmax(0,1fr));column-gap:clamp(18px,2.2vw,32px)}
+.fg>:first-child{grid-column:1/-1;display:grid;grid-template:1fr auto auto auto 1fr/repeat(4,minmax(0,1fr));column-gap:clamp(18px,2.2vw,32px)}
 .kf{position:relative;display:block;overflow:hidden;background:var(--deep);aspect-ratio:16/9}
-.fg>:first-child .kf{grid-area:1/1/-1/3}
-.fg>:first-child h3{grid-area:2/3}
-.fg>:first-child .cs{grid-area:3/3}
-.fg>:first-child p{grid-area:4/3}
+.fg>:first-child .kf{grid-area:1/1/-1/4}
+.fg>:first-child h3{grid-area:2/4}
+.fg>:first-child .cs{grid-area:3/4}
+.fg>:first-child p{grid-area:4/4}
 .kf img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 a:hover .kf img{transform:scale(1.02)}
 .play{position:absolute;left:18px;bottom:18px;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;color:var(--ink)}
@@ -225,7 +225,28 @@ a:hover .play{background:var(--pink);color:#fff}
 .ga button{width:auto;flex:var(--r) 1 calc(var(--r)*188px);aspect-ratio:var(--r)}
 .ga img{width:100%;height:100%;object-fit:cover}
 .fn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(28px,3.4vw,52px);padding:clamp(24px,3vw,40px);background:var(--blue);color:#fff}
-.fn p{margin-top:6px;color:#dbe6f7}
+.fn p{margin-top:6px;max-width:62ch;color:#dbe6f7}
+.fn+.fn{margin-top:14px}
+.fn form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.fn label{flex-basis:100%;font-weight:600}
+.fn input{width:200px;min-height:48px;padding:0 20px;border:1px solid #fff;border-radius:999px;background:#fff;color:var(--ink);font:inherit}
+#wk:empty{display:none}
+
+/* wedding phone */
+.tl{background:var(--noc);color:#fff}
+.tl .st{align-items:start}
+.tl figure img{display:block;width:100%;height:auto;max-height:88svh;object-fit:cover}
+.tl .st p{color:#dce3ee}
+.na{margin:26px 0 0;padding:0;border-top:1px solid #ffffff2e;list-style:none}
+.na button{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid #ffffff2e;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.na i{grid-row:span 2;align-self:start;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink)}
+.na i::before{content:"";margin-left:4px;border:8px solid transparent;border-left:14px solid currentColor;border-right:0}
+.na button:hover i,.na [aria-pressed=true] i{background:var(--pink);color:#fff}
+.na [aria-pressed=true] i::before{width:14px;height:16px;margin:0;border:solid currentColor;border-width:0 5px}
+.na b{font-weight:600}
+.nc{color:var(--dim)}
+.nt{grid-column:2/-1;line-height:1.45;color:#dce3ee}
+.na u{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:#f08cc4;transform:scaleX(0);transform-origin:0 0}
 
 /* thanks */
 .ko{background:var(--noc);color:var(--light)}
@@ -257,6 +278,8 @@ dialog button:hover{background:var(--pink);color:#fff}
 .vi .lg a{text-underline-offset:4px}
 
 @media(max-width:1080px){
+.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg>:first-child{display:block}
 .nl .w{display:none}
 .gs ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wl{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -309,7 +332,7 @@ body{font-size:16px}
 
 <nav class="nav" aria-label="Strona">
 <a class="iw" href="#start" aria-label="Iza i Wojtek, początek strony">Iza &amp; Wojtek</a>
-<div class="nl"><a href="#chwile">Chwile</a><a class="d" href="#filmy">Filmy</a><a class="d w" href="#my">Nasza historia</a><a href="#dzien">Nasz dzień</a><a class="d w" href="#karczma">Karczma</a><a class="d w" href="#camaro">Camaro</a><a href="#kadry">Kadry</a><a class="d" href="#zdjecia">Zdjęcia</a></div>
+<div class="nl"><a href="#chwile">Chwile</a><a class="d" href="#filmy">Filmy</a><a class="d w" href="#my">Nasza historia</a><a href="#dzien">Nasz dzień</a><a class="d w" href="#karczma">Karczma</a><a class="d w" href="#camaro">Camaro</a><a class="d w" href="#telefon">Telefon</a><a href="#kadry">Kadry</a><a class="d" href="#zdjecia">Zdjęcia</a></div>
 </nav>
 
 <header class="hero">
@@ -379,8 +402,9 @@ body{font-size:16px}
 <h2>Filmy</h2>
 <div class="fg">
 <div><span class="kf"><img src="film/caly.webp" width="1400" height="788" alt="Iza i Wojtek na moście o zmierzchu" loading="lazy"><span class="wm">w montażu</span></span><h3>Film</h3><p>Nasz dzień od porannych przygotowań po nocną zabawę. Z przysięgą, życzeniami i pierwszym tańcem.</p></div>
-<a href="https://youtu.be/h1wtCwnXoVk" data-yt="h1wtCwnXoVk" target="_blank" rel="noopener"><span class="kf"><img src="film/teledysk.webp" width="1400" height="788" alt="Iza macha welonem, Wojtek marynarką, między nimi Camaro" loading="lazy"><span class="play"></span></span><h3>Teledysk</h3><span class="cs">1:02</span><p>Przysięga Wojtka i cały nasz dzień w jedną minutę.</p></a>
-<a href="https://youtu.be/lcPBsR2yQ5o" data-yt="lcPBsR2yQ5o" target="_blank" rel="noopener"><span class="kf"><img src="film/drugi.webp" width="1400" height="788" alt="Iza zasłania twarz koronką welonu" loading="lazy"><span class="play"></span></span><h3>Drugi teledysk</h3><span class="cs">1:11</span><p>Ta sama przysięga i nasz dzień, ale z inną muzyką.</p></a>
+<a href="https://youtu.be/OPVAfhJt6wM" data-yt="OPVAfhJt6wM" target="_blank" rel="noopener"><span class="kf"><img src="film/dlugi.webp" width="1400" height="788" alt="Iza z bukietem w niebieskim Camaro" loading="lazy"><span class="play"></span></span><h3>Teledysk</h3><span class="cs">3:52</span><p>Przysięga, błogosławieństwo, pierwszy taniec i głosy naszych bliskich.</p></a>
+<a href="https://youtu.be/h1wtCwnXoVk" data-yt="h1wtCwnXoVk" target="_blank" rel="noopener"><span class="kf"><img src="film/teledysk.webp" width="1400" height="788" alt="Iza macha welonem, Wojtek marynarką, między nimi Camaro" loading="lazy"><span class="play"></span></span><h3>Minutowy teledysk</h3><span class="cs">1:02</span><p>Przysięga Wojtka i cały nasz dzień w jedną minutę.</p></a>
+<a href="https://youtu.be/lcPBsR2yQ5o" data-yt="lcPBsR2yQ5o" target="_blank" rel="noopener"><span class="kf"><img src="film/drugi.webp" width="1400" height="788" alt="Iza zasłania twarz koronką welonu" loading="lazy"><span class="play"></span></span><h3>Drugi minutowy</h3><span class="cs">1:11</span><p>Ta sama przysięga i nasz dzień, ale z inną muzyką.</p></a>
 <a href="https://youtu.be/lFauVONs5co" data-yt="lFauVONs5co" target="_blank" rel="noopener"><span class="kf"><img src="film/minuta.webp" width="1400" height="788" alt="Iza na masce Camaro, widok z góry" loading="lazy"><span class="play"></span></span><h3>Rolka</h3><span class="cs">0:52</span><p>Cały nasz dzień w niecałą minutę.</p></a>
 </div>
 </div></section>
@@ -488,6 +512,23 @@ body{font-size:16px}
 
 </div></div>
 </section>
+
+<section class="band tl" id="telefon"><div class="in">
+<div class="st">
+<figure><img src="film/telefon.webp" width="1600" height="900" alt="Stary telefon życzeń na naszym weselu" loading="lazy"></figure>
+<div><h2>Telefon życzeń</h2>
+<p>W karczmie czekał na gości stary telefon. Wystarczyło podnieść słuchawkę i po sygnale powiedzieć, co się chce. Jedni składali nam życzenia, inni śpiewali, a ktoś próbował zamówić pierogi, koniecznie te z karpiem.</p>
+<p>Zamiast wpisów w księdze gości mamy ich prawdziwe głosy. Oto kilka nagrań.</p>
+<ul class="na">
+<li><button type="button" data-a="audio/impreza.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Pozdrowienia spod karczmy</b><span class="nc">0:23</span><span class="nt">„Dzień dobry, pozdrawiamy wszystkich serdecznie. Stoimy właśnie przed Karczmą Pod Szczęśliwym Karpiem. Atmosfera jest bardzo piękna. (…) Super impreza! Czekamy, aż wejdzie nasza muzyka, i podbijemy parkiet.”</span><u aria-hidden="true"></u></button></li>
+<li><button type="button" data-a="audio/pierogi.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Pierogi na telefon</b><span class="nc">0:17</span><span class="nt">„Czy mogę zamówić pierogi? Chciałabym te z karpiem. (…) Nikt mnie nie rozumie. Mówię przecież po polsku!”</span><u aria-hidden="true"></u></button></li>
+<li><button type="button" data-a="audio/stolat.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Sto lat</b><span class="nc">0:11</span><span class="nt">„A kto? Pani młoda i pan młody!”</span><u aria-hidden="true"></u></button></li>
+<li><button type="button" data-a="audio/jak.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Jak to działa?</b><span class="nc">0:14</span><span class="nt">„To się do ucha dawało, a tutaj, żeby ciebie ktoś słyszał, trzeba było mówić.”</span><u aria-hidden="true"></u></button></li>
+<li><button type="button" data-a="audio/luck.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Krótko i na temat</b><span class="nc">0:02</span><span class="nt">„Good luck!”</span><u aria-hidden="true"></u></button></li>
+</ul></div>
+</div>
+<div class="fn"><div><h3>Taki telefon na Waszym weselu?</h3><p>Telefon życzeń to księga gości, której się słucha. Nie trzeba nic pisać ani instalować, wystarczy podnieść słuchawkę. Po weselu zostają głosy bliskich, ich śmiech i żarty z tej jednej nocy. O taki telefon zapytajcie ekipę, która robiła nam zdjęcia i film.</p></div></div>
+</div></section>
 
 <section class="band ka" id="kadry">
 <div class="gl"><h2>Kadry z filmu</h2>
@@ -768,8 +809,229 @@ body{font-size:16px}
 
 <section class="band zd" id="zdjecia"><div class="in">
 <h2>Zdjęcia</h2>
-<p>Galeria będzie tu niedługo. Na razie zapraszamy do kadrów z filmu.</p>
-
+<p>200 zdjęć z całego dnia. Kliknij zdjęcie, żeby je powiększyć.</p>
+<div class="ch" data-cel="#ga" role="group" aria-label="Wybierz część dnia">
+<button type="button" data-r="all" aria-pressed="true">Wszystkie</button>
+<button type="button" data-r="poranek" aria-pressed="false">Poranek</button>
+<button type="button" data-r="wykup" aria-pressed="false">Brama i wykup</button>
+<button type="button" data-r="spotkanie" aria-pressed="false">Spotkanie i błogosławieństwo</button>
+<button type="button" data-r="droga" aria-pressed="false">W drodze i gołębie</button>
+<button type="button" data-r="kosciol" aria-pressed="false">Kościół</button>
+<button type="button" data-r="konfetti" aria-pressed="false">Przed kościołem</button>
+<button type="button" data-r="karczma" aria-pressed="false">Karczma</button>
+<button type="button" data-r="zyczenia" aria-pressed="false">Życzenia</button>
+<button type="button" data-r="taniec" aria-pressed="false">Pierwszy taniec</button>
+<button type="button" data-r="camaro" aria-pressed="false">Sesja z Camaro</button>
+<button type="button" data-r="zachod" aria-pressed="false">Most o zachodzie</button>
+<button type="button" data-r="zabawa" aria-pressed="false">Zabawa</button>
+<button type="button" data-r="tort" aria-pressed="false">Tort i podziękowania</button>
+<button type="button" data-r="ognie" aria-pressed="false">Zimne ognie</button>
+<button type="button" data-r="noc" aria-pressed="false">Oczepiny i noc</button>
+</div>
+<div class="ga" id="ga">
+<button type="button" data-r="poranek" data-f="foto/2.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2.webp" width="2048" height="1365" alt="Uśmiech przy białych balonach" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/16.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/16.webp" width="2048" height="1365" alt="Dalmatyńczyk na podwórku" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/63.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/63.webp" width="2048" height="1366" alt="Babeczki z inicjałami I i W" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/77b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/77b.webp" width="2048" height="1365" alt="Marynarka Wojtka z białym kwiatem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/157.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/157.webp" width="2048" height="1365" alt="Wojtek zapina koszulę i śmieje się" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/172b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/172b.webp" width="2048" height="1365" alt="Zapinanie mankietu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/186.webp" data-w="2048" data-h="1591" style="--r:1.2872"><img src="mini/186.webp" width="2048" height="1591" alt="Śmiech podczas przygotowań" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/245.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/245.webp" width="2048" height="1365" alt="Mucha i perfumy Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/299.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/299.webp" width="2048" height="1365" alt="Mucha już prawie na miejscu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/350.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/350.webp" width="2048" height="1365" alt="Wojtek gotowy do wyjścia" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/391b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/391b.webp" width="2048" height="1365" alt="Portret Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/404.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/404.webp" width="2048" height="1365" alt="Obrączki na białej poduszce" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/414.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/414.webp" width="2048" height="1365" alt="Balony i girlanda nad bramą" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/422.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/422.webp" width="2048" height="1365" alt="Makijaż mamy Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/430.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/430.webp" width="1365" height="2048" alt="Suknia ślubna na wieszaku" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/444b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/444b.webp" width="2048" height="1365" alt="Iza zakłada kolczyki przed lustrem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/467.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/467.webp" width="2048" height="1365" alt="Portret Izy pod welonem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/501.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/501.webp" width="2048" height="1365" alt="Iza unosi welon nad głową" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/520b.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/520b.webp" width="1365" height="2048" alt="Iza śmieje się pod welonem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/529.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/529.webp" width="2048" height="1365" alt="Iza zasłania oczy koronką welonu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/605.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/605.webp" width="2048" height="1365" alt="Poranny toast" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/639b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/639b.webp" width="2048" height="1365" alt="Druhny śmieją się nad ślubną gazetką" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/652.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/652.webp" width="2048" height="1365" alt="Druhny schowane za gazetką „The Wedding Time”" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/665.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/665.webp" width="2048" height="1365" alt="Iza z druhnami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/713.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/713.webp" width="2048" height="1365" alt="Iza patrzy przez ramię podczas sznurowania sukni" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/735b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/735b.webp" width="2048" height="1365" alt="Iza wybucha śmiechem podczas sznurowania sukni" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/746.webp" data-w="1366" data-h="2048" style="--r:0.6670"><img src="mini/746.webp" width="1366" height="2048" alt="Iza w rozłożonej sukni" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/770.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/770.webp" width="2048" height="1365" alt="Portret Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/776.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/776.webp" width="2048" height="1365" alt="Iza zakłada koronkową rękawiczkę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/862b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/862b.webp" width="2048" height="1365" alt="Iza i jej mama" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/881.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/881.webp" width="1365" height="2048" alt="Iza w sukni pod uniesionym welonem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/904b.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/904b.webp" width="1365" height="2048" alt="Iza w koronkowym welonie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/1012.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/1012.webp" width="1365" height="2048" alt="Iza z rodziną przed ślubem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/1032.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/1032.webp" width="1365" height="2048" alt="Portret Izy w welonie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/1043b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1043b.webp" width="2048" height="1365" alt="Iza z flakonem perfum" loading="lazy" decoding="async"></button>
+<button type="button" data-r="poranek" data-f="foto/1063.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/1063.webp" width="1365" height="2048" alt="Iza z koronkową parasolką" loading="lazy" decoding="async"></button>
+<button type="button" data-r="wykup" data-f="foto/1093.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1093.webp" width="2048" height="1365" alt="Niebieskie Camaro podjeżdża pod bramę z balonami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="wykup" data-f="foto/1179b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1179b.webp" width="2048" height="1365" alt="Wojtek śmieje się przy bramie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="wykup" data-f="foto/1278.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1278.webp" width="2048" height="1365" alt="Mama Wojtka i druhna z kwiatową bransoletką" loading="lazy" decoding="async"></button>
+<button type="button" data-r="wykup" data-f="foto/1318.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/1318.webp" width="2048" height="1366" alt="Wojtek z bukietem przed domem Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="wykup" data-f="foto/1332.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1332.webp" width="2048" height="1365" alt="Wojtek i podstawiona panna młoda" loading="lazy" decoding="async"></button>
+<button type="button" data-r="wykup" data-f="foto/1340b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1340b.webp" width="2048" height="1365" alt="Śmiech na widok podstawionej panny młodej" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1373.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1373.webp" width="2048" height="1365" alt="Iza wychodzi do Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1386.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1386.webp" width="2048" height="1365" alt="Pierwszy uścisk" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1391b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1391b.webp" width="2048" height="1365" alt="Czoło przy czole po pierwszym spotkaniu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1392.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1392.webp" width="2048" height="1365" alt="Iza śmieje się głośno do Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1394.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1394.webp" width="2048" height="1365" alt="Iza i Wojtek przed błogosławieństwem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1403b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1403b.webp" width="2048" height="1365" alt="Mama całuje Izę przy błogosławieństwie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1412.webp" data-w="2048" data-h="1555" style="--r:1.3170"><img src="mini/1412.webp" width="2048" height="1555" alt="Mama Wojtka błogosławi syna" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1416b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1416b.webp" width="2048" height="1365" alt="Mama Wojtka przytula Izę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="spotkanie" data-f="foto/1457.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1457.webp" width="2048" height="1365" alt="Pocałunek i brawa po błogosławieństwie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1479.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1479.webp" width="2048" height="1365" alt="Iza i Wojtek wychodzą z domu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1493.webp" data-w="2048" data-h="1531" style="--r:1.3377"><img src="mini/1493.webp" width="2048" height="1531" alt="Iza już siedzi w Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1525.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1525.webp" width="2048" height="1365" alt="Camaro pod bramą z balonami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1570.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/1570.webp" width="2048" height="1366" alt="Czarne BMW pali gumę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1577.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1577.webp" width="2048" height="1365" alt="Camaro wyjeżdża z dymu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1614b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1614b.webp" width="2048" height="1365" alt="Iza i Wojtek z białymi gołębiami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1617.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/1617.webp" width="2048" height="1366" alt="Gołębie wylatują z dłoni" loading="lazy" decoding="async"></button>
+<button type="button" data-r="droga" data-f="foto/1639.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1639.webp" width="2048" height="1365" alt="Przebieraniec w kwiecistej chuście i Wojtek" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1657.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1657.webp" width="2048" height="1365" alt="Sanktuarium w Łukawcu przed ślubem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1663.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/1663.webp" width="2048" height="1366" alt="Sanktuarium w Łukawcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1664b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1664b.webp" width="2048" height="1365" alt="Wojtek czeka na Izę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1687.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1687.webp" width="2048" height="1365" alt="Iza idzie do ołtarza" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1706.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1706.webp" width="2048" height="1365" alt="Powitanie przed ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1741.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1741.webp" width="2048" height="1365" alt="Uśmiechy przed ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1791b.webp" data-w="2048" data-h="1739" style="--r:1.1777"><img src="mini/1791b.webp" width="2048" height="1739" alt="Iza i Wojtek podczas mszy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1954.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/1954.webp" width="2048" height="1366" alt="Przysięga przed złotym ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1985b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1985b.webp" width="2048" height="1365" alt="Przysięga Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/1993.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/1993.webp" width="2048" height="1365" alt="Przysięga Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2015.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2015.webp" width="2048" height="1365" alt="Ksiądz błogosławi Izę i Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2019b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2019b.webp" width="2048" height="1365" alt="Iza patrzy na Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2046.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2046.webp" width="2048" height="1365" alt="Wojtek zakłada Izie obrączkę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2063.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2063.webp" width="2048" height="1365" alt="Pierwszy pocałunek męża i żony" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2082b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2082b.webp" width="2048" height="1365" alt="Iza pokazuje obrączkę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2126.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/2126.webp" width="1365" height="2048" alt="Iza i Wojtek przed ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2201b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2201b.webp" width="2048" height="1365" alt="Długi tren sukni przed ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2263.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2263.webp" width="2048" height="1365" alt="Iza i Wojtek patrzą na siebie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2282b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2282b.webp" width="2048" height="1365" alt="Pocałunek podczas mszy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2422.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2422.webp" width="2048" height="1365" alt="Iza przy ołtarzu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2447.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2447.webp" width="2048" height="1365" alt="Iza i Wojtek przed złotym ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2472.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2472.webp" width="2048" height="1365" alt="Pocałunek przed ołtarzem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="kosciol" data-f="foto/2517.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/2517.webp" width="1365" height="2048" alt="Mąż i żona wychodzą z kościoła" loading="lazy" decoding="async"></button>
+<button type="button" data-r="konfetti" data-f="foto/2537.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2537.webp" width="2048" height="1365" alt="Deszcz papierowych serc" loading="lazy" decoding="async"></button>
+<button type="button" data-r="konfetti" data-f="foto/2540.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2540.webp" width="2048" height="1365" alt="Śmiech w deszczu serc" loading="lazy" decoding="async"></button>
+<button type="button" data-r="konfetti" data-f="foto/2555b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2555b.webp" width="2048" height="1365" alt="Zbieranie monet na szczęście" loading="lazy" decoding="async"></button>
+<button type="button" data-r="konfetti" data-f="foto/2670.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/2670.webp" width="2048" height="1366" alt="Iza wsiada do Camaro przy kościele" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2683.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/2683.webp" width="2048" height="1366" alt="Sala gotowa na wesele" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2693.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2693.webp" width="2048" height="1365" alt="Stół młodych z neonem „Miłość”" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2697.webp" data-w="1366" data-h="2048" style="--r:0.6670"><img src="mini/2697.webp" width="1366" height="2048" alt="Kwiaty na długim stole" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2719.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2719.webp" width="2048" height="1365" alt="Camaro jedzie drewnianym mostem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2792.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2792.webp" width="2048" height="1365" alt="Iza śmieje się obok Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2815.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2815.webp" width="2048" height="1365" alt="Mamy czekają z chlebem i solą" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2829b.webp" data-w="1836" data-h="2048" style="--r:0.8965"><img src="mini/2829b.webp" width="1836" height="2048" alt="Iza i Wojtek rzucają kieliszki za siebie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2840.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2840.webp" width="2048" height="1365" alt="Iza przy powitaniu chlebem i solą" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2851b.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/2851b.webp" width="2048" height="1366" alt="Wojtek przenosi Izę przez próg" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2862.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2862.webp" width="2048" height="1365" alt="Iza i Wojtek wchodzą na salę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/2877.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2877.webp" width="2048" height="1365" alt="Pierwszy toast" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/2941.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2941.webp" width="2048" height="1365" alt="Iza śmieje się z siostrą" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/2966b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2966b.webp" width="2048" height="1365" alt="Iza przytula mamę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/2986.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/2986.webp" width="2048" height="1365" alt="Serdeczny uścisk przy życzeniach" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/3020.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3020.webp" width="2048" height="1365" alt="Uśmiech Izy w mocnym uścisku" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/3079b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3079b.webp" width="2048" height="1365" alt="Życzenia i bukiet białych kwiatów" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/3105.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3105.webp" width="2048" height="1365" alt="Iza śmieje się, przytulając gościa" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/3214b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3214b.webp" width="2048" height="1365" alt="Śmiech przy życzeniach" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/3308.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3308.webp" width="2048" height="1365" alt="Wojtek w mocnym uścisku" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="foto/3370b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3370b.webp" width="2048" height="1365" alt="Mama Wojtka przytula Izę i Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/3461.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3461.webp" width="2048" height="1365" alt="Słodki stół" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/3493b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3493b.webp" width="2048" height="1365" alt="Śmiech pod neonem „Miłość”" loading="lazy" decoding="async"></button>
+<button type="button" data-r="karczma" data-f="foto/3503.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3503.webp" width="2048" height="1365" alt="Pocałunek przy stole młodych" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3552.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3552.webp" width="2048" height="1365" alt="Wojtek klęka przed Izą w chmurze dymu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3562.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3562.webp" width="2048" height="1365" alt="Dłoń w dłoń w pierwszym tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3592.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3592.webp" width="2048" height="1365" alt="Przechył nad chmurą dymu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3607.webp" data-w="1232" data-h="2048" style="--r:0.6016"><img src="mini/3607.webp" width="1232" height="2048" alt="Iza śmieje się w tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3638.webp" data-w="1969" data-h="2048" style="--r:0.9614"><img src="mini/3638.webp" width="1969" height="2048" alt="Taniec w złotym świetle" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3643b.webp" data-w="2048" data-h="1683" style="--r:1.2169"><img src="mini/3643b.webp" width="2048" height="1683" alt="Wspólny śmiech w pierwszym tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3667.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3667.webp" width="2048" height="1365" alt="Wojtek unosi Izę nad dymem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="taniec" data-f="foto/3741b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3741b.webp" width="2048" height="1365" alt="Spojrzenie w tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3771.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3771.webp" width="2048" height="1365" alt="Taniec przed Karczmą Pod Szczęśliwym Karpiem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3813.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/3813.webp" width="2048" height="1366" alt="Głęboki przechył przy Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3841.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3841.webp" width="2048" height="1365" alt="Iza na masce Camaro, za nią Wojtek" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3866b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3866b.webp" width="2048" height="1365" alt="Czoło przy czole nad wodą" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3875.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3875.webp" width="2048" height="1365" alt="Wojtek zagląda pod maskę, Iza się śmieje" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3904.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/3904.webp" width="2048" height="1366" alt="Iza przy Camaro, słońce tuż nad lasem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3936b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3936b.webp" width="2048" height="1365" alt="Portret Izy na masce Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/3971.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/3971.webp" width="2048" height="1365" alt="Iza macha welonem, Wojtek marynarką" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4008.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4008.webp" width="2048" height="1365" alt="Iza leży na masce Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4044.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4044.webp" width="2048" height="1365" alt="Iza i Wojtek idą przez łąkę" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4108b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4108b.webp" width="2048" height="1365" alt="Wojtek całuje brzuch Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4142.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4142.webp" width="1365" height="2048" alt="Serce z dłoni na brzuchu Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4167.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4167.webp" width="1365" height="2048" alt="Taniec na łące" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4185.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/4185.webp" width="2048" height="1366" alt="Pocałunek w przechyle przy Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4205.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4205.webp" width="2048" height="1365" alt="Suknia Izy rozłożona jak skrzydła" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4243.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/4243.webp" width="2048" height="1366" alt="Iza i Wojtek w świetle zachodu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4255b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4255b.webp" width="2048" height="1365" alt="Wojtek w objęciach Izy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4266.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4266.webp" width="2048" height="1365" alt="Dłonie na policzkach, czoło przy czole" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4278b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4278b.webp" width="2048" height="1365" alt="Pocałunek na łące" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4311.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4311.webp" width="1365" height="2048" alt="Iza śmieje się do Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4324b.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4324b.webp" width="1365" height="2048" alt="Iza wtulona w Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4341.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4341.webp" width="1365" height="2048" alt="Iza i Wojtek przytuleni przy Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4342.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4342.webp" width="1365" height="2048" alt="Iza w drzwiach Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4350b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4350b.webp" width="2048" height="1365" alt="Wojtek w oknie Camaro" loading="lazy" decoding="async"></button>
+<button type="button" data-r="camaro" data-f="foto/4361.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4361.webp" width="2048" height="1365" alt="Camaro na łące we mgle" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4388.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4388.webp" width="1365" height="2048" alt="Iza i Wojtek na moście przed karczmą" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4395b.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/4395b.webp" width="1365" height="2048" alt="Iza i Wojtek z bliska na moście" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4426.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4426.webp" width="2048" height="1365" alt="Iza na masce Camaro, obok Wojtek" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4431.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4431.webp" width="2048" height="1365" alt="Spojrzenie na moście" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/20.webp" data-w="2048" data-h="1536" style="--r:1.3333"><img src="mini/20.webp" width="2048" height="1536" alt="Camaro na moście, widok z drona" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4445.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4445.webp" width="2048" height="1365" alt="Drewniany most i karczma o zachodzie słońca" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/33.webp" data-w="2048" data-h="1536" style="--r:1.3333"><img src="mini/33.webp" width="2048" height="1536" alt="Karczma na wyspie o zachodzie słońca" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4457.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4457.webp" width="2048" height="1365" alt="Iza prowadzi weselny pociąg" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4465b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4465b.webp" width="2048" height="1365" alt="Weselny pociąg w przysiadzie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4529.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4529.webp" width="2048" height="1365" alt="Iza tańczy z ręką w górze" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4549.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4549.webp" width="2048" height="1365" alt="Iza i Wojtek na moście, za nimi oświetlona karczma" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zachod" data-f="foto/4556.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4556.webp" width="2048" height="1365" alt="Pocałunek nad wodą po zachodzie słońca" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4613.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4613.webp" width="2048" height="1365" alt="Brawa przy stole" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4722.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4722.webp" width="2048" height="1365" alt="Pocałunek w przechyle przy stole młodych" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4751b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4751b.webp" width="2048" height="1365" alt="Iza z ręką w górze przy stole młodych" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4793.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4793.webp" width="2048" height="1365" alt="Akordeon między stołami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4813.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4813.webp" width="2048" height="1365" alt="Iza i Wojtek w tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/4896.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/4896.webp" width="2048" height="1365" alt="Radość na parkiecie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5025.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5025.webp" width="2048" height="1365" alt="Wspólny taniec gości" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5063b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5063b.webp" width="2048" height="1365" alt="Iza wtulona w tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5129.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5129.webp" width="2048" height="1365" alt="Iza i Wojtek przytuleni na parkiecie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5143b.webp" data-w="2048" data-h="1739" style="--r:1.1777"><img src="mini/5143b.webp" width="2048" height="1739" alt="Włosy wirują w tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5171.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5171.webp" width="2048" height="1365" alt="Iza i Wojtek kroją tort" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5198.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/5198.webp" width="2048" height="1366" alt="Iza karmi Wojtka tortem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5227b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5227b.webp" width="2048" height="1365" alt="Śmiech podczas podziękowań" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5266.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5266.webp" width="2048" height="1365" alt="Wojtek i jego mama po podziękowaniach" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5274b.webp" data-w="2048" data-h="1578" style="--r:1.2978"><img src="mini/5274b.webp" width="2048" height="1578" alt="Iza przytula mamę Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5280.webp" data-w="2048" data-h="1785" style="--r:1.1473"><img src="mini/5280.webp" width="2048" height="1785" alt="Mamy z koszami prezentów" loading="lazy" decoding="async"></button>
+<button type="button" data-r="tort" data-f="foto/5322.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5322.webp" width="2048" height="1365" alt="Figurka młodej pary na torcie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/5336.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5336.webp" width="2048" height="1365" alt="Iza i Wojtek wśród zimnych ogni" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/5344.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5344.webp" width="2048" height="1365" alt="Szpaler gości z zimnymi ogniami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/5359.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5359.webp" width="2048" height="1365" alt="Pocałunek z odchyleniem wśród iskier" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/5386.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5386.webp" width="2048" height="1365" alt="Pocałunek w szpalerze gości" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/5418.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/5418.webp" width="1365" height="2048" alt="Wojtek całuje Izę pod księżycem" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/5425.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5425.webp" width="2048" height="1365" alt="Portret z zimnymi ogniami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="ognie" data-f="foto/34.webp" data-w="2048" data-h="1536" style="--r:1.3333"><img src="mini/34.webp" width="2048" height="1536" alt="Karczma nocą, widok z drona" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5577.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5577.webp" width="2048" height="1365" alt="Portrety Izy i Wojtka narysowane przez gości" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5596b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5596b.webp" width="2048" height="1365" alt="Mama Izy przytula Izę i Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5624.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5624.webp" width="2048" height="1365" alt="Wspólne zdjęcie przy stole młodych" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5693.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5693.webp" width="2048" height="1365" alt="Śmiech na parkiecie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5728b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5728b.webp" width="2048" height="1365" alt="Przybita piątka w tańcu" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5832.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5832.webp" width="2048" height="1365" alt="Taniec na barana" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zabawa" data-f="foto/5960.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/5960.webp" width="2048" height="1365" alt="Szeroko otwarte ramiona" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6006.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6006.webp" width="2048" height="1365" alt="Iza tańczy w kole" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6021b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6021b.webp" width="2048" height="1365" alt="Iza w środku koła" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6049.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6049.webp" width="2048" height="1365" alt="Goście podrzucają Wojtka" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6122.webp" data-w="2048" data-h="1686" style="--r:1.2147"><img src="mini/6122.webp" width="2048" height="1686" alt="Bukiet złapany" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6257.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/6257.webp" width="2048" height="1366" alt="Zabawa z krzesłami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6425b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6425b.webp" width="2048" height="1365" alt="Iza w mocnym uścisku" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6436.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6436.webp" width="2048" height="1365" alt="Świecące pałeczki i uśmiechy" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6471.webp" data-w="2048" data-h="1366" style="--r:1.4993"><img src="mini/6471.webp" width="2048" height="1366" alt="Iza i Wojtek ze świecącymi pałeczkami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6513.webp" data-w="2048" data-h="1858" style="--r:1.1023"><img src="mini/6513.webp" width="2048" height="1858" alt="Taniec ze świecącymi pałeczkami" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6608.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6608.webp" width="2048" height="1365" alt="Wspólne zdjęcie na parkiecie" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6661.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/6661.webp" width="1365" height="2048" alt="Iza i Wojtek w odbiciu lustra" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6692b.webp" data-w="1365" data-h="2048" style="--r:0.6665"><img src="mini/6692b.webp" width="1365" height="2048" alt="Pocałunek w lustrze" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6714.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6714.webp" width="2048" height="1365" alt="Iza i Wojtek przytuleni, w tle kolorowe światła" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6722.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6722.webp" width="2048" height="1365" alt="Iza i Wojtek wśród światełek" loading="lazy" decoding="async"></button>
+<button type="button" data-r="noc" data-f="foto/6734b.webp" data-w="2048" data-h="1365" style="--r:1.5004"><img src="mini/6734b.webp" width="2048" height="1365" alt="Czoło przy czole na koniec nocy" loading="lazy" decoding="async"></button>
+</div>
+<div class="fn"><div><h3>Zobacz wszystkie zdjęcia</h3><p>Pełny zestaw bez retuszu otwiera się po wpisaniu hasła. Dostaniecie je od nas.</p><p id="wk" role="status"></p></div>
+<form id="wf" data-s="x867GkV4bX+nMb6u7iENdw==" data-i="SyfOWe5TkXnsmv1B" data-c="DG9xx4GpzOkBn0llmlkbHcwxlFNCYO5KJGdqQDDSnZnWO/VVRpG0jJQAQdEtwoj1" data-n="900000"><label for="wh">Hasło</label><input id="wh" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="btn on">Otwórz</button></form></div>
 </div></section>
 </main>
 
@@ -801,7 +1063,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const cicho = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* browsers may keep an old copy of this page for a few minutes: compare the version number and reload once */
-const WERSJA = '6eec394042';
+const WERSJA = '31a5d84b34';
 const nowsza = async () => {
   try {
     const r = await fetch('wersja.txt?' + Date.now(), {cache: 'no-store'});
@@ -909,7 +1171,53 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(rysuj);
 /* large photos: a native sideways scroller, so swiping works on phones */
 const lb = $('#lb'), ls = $('#ls');
 let lista = [], poz = 0;
-const zmienOkno = x => { okno = x; wszystkie(); };
+const zmienOkno = x => { okno = x; if (x) ciszaTel(); wszystkie(); };
+
+// wedding phone: one recording at a time; the line under it shows how far it is
+const glosTel = new Audio(), nagrania = $$('.na button');
+let gramyTel = null;
+const kreska = (b, v) => { b.querySelector('u').style.transform = `scaleX(${v})`; };
+const ciszaTel = () => { glosTel.pause(); if (gramyTel) { gramyTel.setAttribute('aria-pressed', 'false'); gramyTel = null; } };
+nagrania.forEach(b => b.addEventListener('click', () => {
+  if (gramyTel === b) return ciszaTel();
+  ciszaTel();
+  nagrania.forEach(x => kreska(x, 0));
+  gramyTel = b;
+  b.setAttribute('aria-pressed', 'true');
+  glosTel.src = b.dataset.a;
+  glosTel.play().catch(() => { if (gramyTel === b) ciszaTel(); });
+}));
+glosTel.addEventListener('timeupdate', () => { if (gramyTel && glosTel.duration) kreska(gramyTel, glosTel.currentTime / glosTel.duration); });
+glosTel.addEventListener('ended', () => { if (gramyTel) kreska(gramyTel, 0); ciszaTel(); });
+
+// all photos: the address is only here encrypted, the password opens it in this browser (nothing is sent anywhere)
+const wf = $('#wf');
+if (wf) wf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const pole = $('#wh'), opis = $('#wk'), guzik = wf.querySelector('button'), d = wf.dataset;
+  const bajty = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  guzik.disabled = true;
+  opis.textContent = 'Sprawdzam…';
+  try {
+    const surowe = await crypto.subtle.importKey('raw', new TextEncoder().encode(pole.value.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+    const klucz = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: bajty(d.s), iterations: +d.n}, surowe, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    const adres = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: bajty(d.i)}, klucz, bajty(d.c)));
+    if (!adres.startsWith('https://')) throw new Error('adres');
+    const a = document.createElement('a');
+    a.className = 'btn on';
+    a.href = adres;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'Przejdź do wszystkich zdjęć';
+    wf.replaceWith(a);
+    opis.textContent = 'Hasło się zgadza.';
+    a.focus();
+  } catch (blad) {
+    opis.textContent = 'To hasło nie pasuje. Sprawdź je i spróbuj jeszcze raz.';
+    guzik.disabled = false;
+    pole.select();
+  }
+});
 const licznik = () => { $('#ln').textContent = `${poz + 1} / ${lista.length}`; };
 const idz = (i, skok) => {
   poz = Math.min(lista.length - 1, Math.max(0, i));
