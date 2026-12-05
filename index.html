@@ -97,12 +97,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fi{background:var(--blue);color:#fff}
 .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(22px,2.6vw,36px)}
 .fg>*{display:block;color:inherit;text-decoration:none}
-.fg>:first-child{grid-column:1/-1;display:grid;grid-template:1fr auto auto auto 1fr/repeat(4,minmax(0,1fr));column-gap:clamp(18px,2.2vw,32px)}
+.fg>:first-child,.fg>.du{grid-column:1/-1;display:grid;grid-template:1fr auto auto auto 1fr/repeat(4,minmax(0,1fr));column-gap:clamp(18px,2.2vw,32px)}
 .kf{position:relative;display:block;overflow:hidden;background:var(--deep);aspect-ratio:16/9}
-.fg>:first-child .kf{grid-area:1/1/-1/4}
-.fg>:first-child h3{grid-area:2/4}
-.fg>:first-child .cs{grid-area:3/4}
-.fg>:first-child p{grid-area:4/4}
+.fg>:first-child .kf,.fg>.du .kf{grid-area:1/1/-1/4}
+.fg>:first-child h3,.fg>.du h3{grid-area:2/4}
+.fg>:first-child .cs,.fg>.du .cs{grid-area:3/4}
+.fg>:first-child p,.fg>.du p{grid-area:4/4}
 .fg>.sz{grid-column:span 2}
 .fg>.sz .kf{aspect-ratio:6/5}
 .fg>.pn .kf{aspect-ratio:9/16}
@@ -113,7 +113,7 @@ a:hover .kf img{transform:scale(1.02)}
 a:hover .play{background:var(--pink);color:#fff}
 .wm{position:absolute;left:0;bottom:0;padding:8px 16px;background:#fff;color:var(--deep);font-weight:600}
 .fg h3{margin-top:14px}
-.fg>:first-child h3{font-size:clamp(28px,3vw,38px)}
+.fg>:first-child h3,.fg>.du h3{font-size:clamp(28px,3vw,38px)}
 .fg p{margin-top:4px;color:#dbe6f7}
 .cs{color:#dbe6f7;font-size:16px;white-space:nowrap}
 
@@ -285,7 +285,7 @@ dialog button:hover{background:var(--pink);color:#fff}
 
 @media(max-width:1080px){
 .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fg>:first-child{display:block}
+.fg>:first-child,.fg>.du{display:block}
 .fg>.sz .kf{aspect-ratio:16/9}
 .nl .w{display:none}
 .gs ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -316,7 +316,7 @@ body{font-size:16px}
 .kl span{padding:26px 10px 8px;font-size:15px}
 .kl .d span{padding:44px 14px 12px;font-size:18px}
 .fg,.st,.dz,.rt,.go li,.go li.sz,.sz .op,.gs ul,.ce{grid-template-columns:minmax(0,1fr)}
-.fg>:first-child{display:block}
+.fg>:first-child,.fg>.du{display:block}
 .fg>.sz{grid-column:auto}
 .fg>.pn{width:min(100%,360px);justify-self:center}
 .staw{display:flex;flex-direction:column;height:auto;padding:36px var(--gut) 0}
@@ -392,15 +392,19 @@ body{font-size:16px}
 <main>
 <section class="band" id="chwile"><div class="in">
 <div class="kt"><div><h2>Zanim zobaczycie cały film</h2>
-<p>Film jest w montażu. To kilka krótkich chwil z naszego dnia. Kliknij, żeby zobaczyć je na całym ekranie. Cztery mają też dźwięk, te z głośnikiem.</p></div><button type="button" class="pz">Zatrzymaj filmy</button></div>
+<p>Film jest w montażu. To kilka krótkich chwil z naszego dnia. Kliknij, żeby zobaczyć je na całym ekranie. Pięć ma też dźwięk, te z głośnikiem.</p></div><button type="button" class="pz">Zatrzymaj filmy</button></div>
 <div class="kl">
 <button type="button" class="d" data-k="welon" data-t="Welon kontra marynarka" aria-label="Iza macha białym welonem, a Wojtek marynarką, między nimi niebieskie Camaro"><video muted loop playsinline preload="none" poster="klipy/welon_s.webp" data-src="klipy/welon_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Welon kontra marynarka</span></button>
 <button type="button" class="d" data-k="kuba" data-t="„Masz mi coś do powiedzenia?”" aria-label="Iza w sukni ślubnej opowiada o zaręczynach i śmieje się (z dźwiękiem)"><video muted loop playsinline preload="none" poster="klipy/kuba_s.webp" data-src="klipy/kuba_s.mp4" aria-hidden="true" tabindex="-1"></video><span>„Masz mi coś do powiedzenia?”<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span></button>
 <button type="button" data-k="was" data-t="Nie ta panna młoda" aria-label="Wojtek z bukietem i podstawiona panna młoda w tiulu, goście się śmieją (z dźwiękiem)"><video muted loop playsinline preload="none" poster="klipy/was_s.webp" data-src="klipy/was_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Nie ta panna młoda<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span></button>
 <button type="button" data-k="spotkanie" data-t="Pierwsze spotkanie" aria-label="Iza i Wojtek ściskają się przed domem"><video muted loop playsinline preload="none" poster="klipy/spotkanie_s.webp" data-src="klipy/spotkanie_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Pierwsze spotkanie</span></button>
 <button type="button" data-k="golebie" data-t="Gołębie" aria-label="Iza i Wojtek wypuszczają białe gołębie"><video muted loop playsinline preload="none" poster="klipy/golebie_s.webp" data-src="klipy/golebie_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Gołębie</span></button>
+<button type="button" data-k="paz" data-t="Paź z obrączkami" aria-label="Mały paź w szarej kamizelce niesie przez kościół pudełko z obrączkami"><video muted loop playsinline preload="none" poster="klipy/paz_s.webp" data-src="klipy/paz_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Paź z obrączkami</span></button>
+<button type="button" data-k="pudelko" data-t="Obrączki dla Izy" aria-label="Iza pochyla się i bierze od pazia pudełko z obrączkami"><video muted loop playsinline preload="none" poster="klipy/pudelko_s.webp" data-src="klipy/pudelko_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Obrączki dla Izy</span></button>
 <button type="button" data-k="zona" data-t="„Można pocałować żonę”" aria-label="Ksiądz z mikrofonem, Iza i Wojtek całują się przed ołtarzem (z dźwiękiem)"><video muted loop playsinline preload="none" poster="klipy/zona_s.webp" data-src="klipy/zona_s.mp4" aria-hidden="true" tabindex="-1"></video><span>„Można pocałować żonę”<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span></button>
 <button type="button" data-k="serca" data-t="Deszcz serc" aria-label="Iza i Wojtek wychodzą z kościoła w deszczu papierowych serc"><video muted loop playsinline preload="none" poster="klipy/serca_s.webp" data-src="klipy/serca_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Deszcz serc</span></button>
+<button type="button" data-k="monety" data-t="Monety z bruku" aria-label="Mały paź zbiera monety z bruku do białego koszyczka, obok sięga po nie Iza"><video muted loop playsinline preload="none" poster="klipy/monety_s.webp" data-src="klipy/monety_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Monety z bruku</span></button>
+<button type="button" data-k="szedles" data-t="„Ale pięknie szedłeś z obrączkami”" aria-label="Iza trzyma małego pazia za ręce, dziękuje mu i przytula go (z dźwiękiem)"><video muted loop playsinline preload="none" poster="klipy/szedles_s.webp" data-src="klipy/szedles_s.mp4" aria-hidden="true" tabindex="-1"></video><span>„Ale pięknie szedłeś z obrączkami”<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span></button>
 <button type="button" data-k="taniec" data-t="Pierwszy taniec" aria-label="Wojtek przechyla Izę nad chmurą dymu"><video muted loop playsinline preload="none" poster="klipy/taniec_s.webp" data-src="klipy/taniec_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Pierwszy taniec</span></button>
 <button type="button" data-k="ognie" data-t="Zimne ognie" aria-label="Pocałunek z odchyleniem wśród zimnych ogni"><video muted loop playsinline preload="none" poster="klipy/ognie_s.webp" data-src="klipy/ognie_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Zimne ognie</span></button>
 <button type="button" data-k="gorzej" data-t="Po pierwszej w nocy" aria-label="Iza mówi do mikrofonu, Wojtek się uśmiecha (z dźwiękiem)"><video muted loop playsinline preload="none" poster="klipy/gorzej_s.webp" data-src="klipy/gorzej_s.mp4" aria-hidden="true" tabindex="-1"></video><span>Po pierwszej w nocy<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span></button>
@@ -418,6 +422,7 @@ body{font-size:16px}
 <a class="sz" href="https://youtu.be/aMyHJXAvms0" data-yt="aMyHJXAvms0" target="_blank" rel="noopener"><span class="kf"><img src="film/teledysk3.webp" width="1400" height="597" alt="Iza czyta przysięgę przy ołtarzu, obok Wojtek i ksiądz" loading="lazy"><span class="play"></span></span><h3>Drugi teledysk</h3><span class="cs">3:24</span><p>Nasza przysięga i cały dzień jeszcze raz, w nowym montażu.</p></a>
 <a class="pn" href="https://www.youtube.com/shorts/CDp5bBFWHBY" data-yt="CDp5bBFWHBY" target="_blank" rel="noopener"><span class="kf"><img src="film/rolka2.webp" width="720" height="1280" alt="Wojtek unosi Izę w pierwszym tańcu, wokół biały dym" loading="lazy"><span class="play"></span></span><h3>Rolka na telefon</h3><span class="cs">0:32</span><p>Nasz dzień w pół minuty, w pionie.</p></a>
 <a class="pn" href="https://youtube.com/shorts/p1i9M2wtu4g" data-yt="p1i9M2wtu4g" target="_blank" rel="noopener"><span class="kf"><img src="film/rolka3.webp" width="720" height="1280" alt="Iza i Wojtek idą za rękę przez łąkę" loading="lazy"><span class="play"></span></span><h3>Druga rolka na telefon</h3><span class="cs">0:38</span><p>Jeszcze jedna pionowa chwila z naszego dnia.</p></a>
+<a class="du" href="https://youtu.be/-CmQ2XbzLUc" data-yt="-CmQ2XbzLUc" target="_blank" rel="noopener"><span class="kf"><img src="film/teledysk4.webp" width="1400" height="586" alt="Iza w białym szlafroku i dwie druhny w różowych szlafrokach uśmiechają się do kamery" loading="lazy"><span class="play"></span></span><h3>Trzeci teledysk</h3><span class="cs">1:33</span><p>Nasza przysięga, niebieskie Camaro i karczma na wyspie w półtorej minuty.</p></a>
 </div>
 </div></section>
 
@@ -477,6 +482,7 @@ body{font-size:16px}
 <li><div><time>13:49</time><h3>Dym na drodze</h3><p>Czarne BMW paliło gumę tak mocno, że ulica zniknęła w dymie. Nasze Camaro wyjechało prosto z niego.</p></div><div class="mo m2"><button type="button" data-f="kadry/054.webp" data-w="2048" data-h="1152"><img src="kadry/054.webp" width="2048" height="1152" alt="Czarne BMW pali gumę" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/055.webp" data-w="2048" data-h="1152"><img src="kadry/055.webp" width="2048" height="1152" alt="Camaro wyjeżdża z dymu" loading="lazy" decoding="async"></button></div></li>
 <li><div><time>13:56</time><h3>Gołębie</h3><p>Przebierańcy zatrzymali nas z taczką pełną balonów i klatką z gołębiami. Pocałowaliśmy je i razem wypuściliśmy w niebo.</p></div><div class="mo m3"><button type="button" data-f="kadry/065.webp" data-w="2048" data-h="1152"><img src="kadry/065.webp" width="2048" height="1152" alt="Ręce w górze i gołębie w locie" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/059.webp" data-w="2048" data-h="1152"><img src="kadry/m059.webp" width="2048" height="1152" alt="Iza całuje białego gołębia, Wojtek trzyma drugiego" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/070.webp" data-w="2048" data-h="1152"><img src="kadry/m070.webp" width="2048" height="1152" alt="Radość po wypuszczeniu gołębi" loading="lazy" decoding="async"></button></div></li>
 <li><div><time>14:14</time><h3>Do ołtarza</h3><p>W sanktuarium w Łukawcu paliły się świece, a przy białym dywanie stały tabliczki: „Miłość cierpliwa jest”, „Miłość łaskawa jest”. Wojtek czekał przed ołtarzem.</p></div><div class="mo m3"><button type="button" data-f="kadry/075.webp" data-w="2048" data-h="1152"><img src="kadry/075.webp" width="2048" height="1152" alt="Iza idzie białym dywanem do ołtarza" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/072.webp" data-w="2048" data-h="1152"><img src="kadry/m072.webp" width="2048" height="1152" alt="Świece i tabliczka „Miłość cierpliwa jest”" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/076.webp" data-w="2048" data-h="1152"><img src="kadry/m076.webp" width="2048" height="1152" alt="Wojtek czeka, Iza podchodzi do ołtarza" loading="lazy" decoding="async"></button></div></li>
+<li><div><time>14:15</time><h3>Paź z obrączkami</h3><p>Obrączki przyniósł nam mały paź w szarej kamizelce. Szedł przez cały kościół z pudełkiem w dłoniach, a przy ołtarzu oddał je Izie. Na weselu Iza mu podziękowała: „Ale pięknie szedłeś z obrączkami.” Potem był mocny uścisk.</p></div><div class="mo m1"><button type="button" data-f="kadry/128.webp" data-w="2048" data-h="1152"><img src="kadry/128.webp" width="2048" height="1152" alt="Iza przytula małego pazia, który niósł obrączki" loading="lazy" decoding="async"></button></div></li>
 <li class="start"><div><time>14:37</time><h3>Przysięga</h3><p>Pierwszy mówił Wojtek, po nim Iza. Od słów „Co Bóg złączył, człowiek niech nie rozdziela” liczy czas nasza tablica. Po obrączkach usłyszeliśmy: „Gratulujemy. Można pocałować żonę.”</p></div><div class="mo m3"><button type="button" data-f="kadry/083.webp" data-w="2048" data-h="1152"><img src="kadry/083.webp" width="2048" height="1152" alt="Pocałunek przed ołtarzem" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/080.webp" data-w="2048" data-h="1152"><img src="kadry/m080.webp" width="2048" height="1152" alt="Wojtek składa przysięgę" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/081.webp" data-w="2048" data-h="1152"><img src="kadry/m081.webp" width="2048" height="1152" alt="Iza składa przysięgę" loading="lazy" decoding="async"></button></div></li>
 <li><div><time>15:11</time><h3>Deszcz serc</h3><p>Przed kościołem spadły na nas setki białych papierowych serc. Zbieraliśmy monety z bruku, a na schodach Wojtek pocałował Izę przed wszystkimi gośćmi.</p></div><div class="mo m3"><button type="button" data-f="kadry/097.webp" data-w="2048" data-h="1152"><img src="kadry/097.webp" width="2048" height="1152" alt="Iza i Wojtek wśród spadających serc" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/101.webp" data-w="2048" data-h="1152"><img src="kadry/m101.webp" width="2048" height="1152" alt="Iza i Wojtek zbierają monety na szczęście" loading="lazy" decoding="async"></button><button type="button" data-f="kadry/103.webp" data-w="2048" data-h="1152"><img src="kadry/m103.webp" width="2048" height="1152" alt="Pocałunek z odchyleniem przed wszystkimi gośćmi" loading="lazy" decoding="async"></button></div></li>
 <li class="sz"><div class="op"><time>16:12</time><div><h3>Karczma na wyspie</h3><p>Camaro przejechało długim drewnianym mostem na wyspę. Mamy powitały nas chlebem i solą: „Żeby wam w życiu chleba i soli nigdy nie zabrakło. I miłości oczywiście.”</p></div></div><div class="mo m1"><button type="button" data-f="kadry/110.webp" data-w="2048" data-h="1152"><img src="kadry/110.webp" width="2048" height="1152" alt="Karczma na wyspie i drewniany most, widok z drona" loading="lazy" decoding="async"></button></div></li>
@@ -544,7 +550,7 @@ body{font-size:16px}
 
 <section class="band ka" id="kadry">
 <div class="gl"><h2>Kadry z filmu</h2>
-<p>249 ujęć z całego dnia, od poranka po weselny telefon. Kilka kadrów z pleneru jest tylko w czerni i bieli, pozostałe mają obie wersje. Kliknij kadr, żeby go powiększyć.</p>
+<p>250 ujęć z całego dnia, od poranka po weselny telefon. Kilka kadrów z pleneru jest tylko w czerni i bieli, pozostałe mają obie wersje. Kliknij kadr, żeby go powiększyć.</p>
 <div class="ko2" role="group" aria-label="Kolor kadrów"><button type="button" data-bw="" aria-pressed="true">W kolorze</button><button type="button" data-bw="1" aria-pressed="false">Czarno-białe</button></div>
 <div class="ch" data-cel="#sc" role="group" aria-label="Wybierz kadry">
 <button type="button" data-r="all" aria-pressed="true">Wszystkie</button>
@@ -689,6 +695,7 @@ body{font-size:16px}
 <button type="button" data-r="zyczenia" data-f="kadry/125.webp" data-w="2048" data-h="1152"><img src="kadry/m125.webp" width="2048" height="1152" alt="Iza śmieje się, przytulając gościa" loading="lazy" decoding="async"></button>
 <button type="button" data-r="zyczenia" data-f="kadry/126.webp" data-w="2048" data-h="1152"><img src="kadry/m126.webp" width="2048" height="1152" alt="Mama Wojtka przytula Izę i Wojtka" loading="lazy" decoding="async"></button>
 <button type="button" data-r="zyczenia" data-f="kadry/127.webp" data-w="2048" data-h="1152"><img src="kadry/m127.webp" width="2048" height="1152" alt="Iza wita najmłodszego gościa" loading="lazy" decoding="async"></button>
+<button type="button" data-r="zyczenia" data-f="kadry/128.webp" data-w="2048" data-h="1152"><img src="kadry/m128.webp" width="2048" height="1152" alt="Iza przytula małego pazia, który niósł obrączki" loading="lazy" decoding="async"></button>
 <button type="button" data-r="zyczenia" data-f="kadry/129.webp" data-w="2048" data-h="1152"><img src="kadry/m129.webp" width="2048" height="1152" alt="Iza i Wojtek z mamami przy głównym stole" loading="lazy" decoding="async"></button>
 <button type="button" class="d" data-r="zyczenia" data-f="kadry/130.webp" data-w="2048" data-h="1152"><img src="kadry/m130.webp" width="2048" height="1152" alt="Pocałunek pod neonem „Miłość”" loading="lazy" decoding="async"></button>
 <button type="button" data-r="taniec" data-f="kadry/131.webp" data-w="2048" data-h="1152"><img src="kadry/m131.webp" width="2048" height="1152" alt="Iza i Wojtek po dwóch stronach chmury dymu" loading="lazy" decoding="async"></button>
@@ -1075,7 +1082,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const cicho = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* browsers may keep an old copy of this page for a few minutes: compare the version number and reload once */
-const WERSJA = 'fc8809e2e9';
+const WERSJA = 'c766d9d554';
 const nowsza = async () => {
   try {
     const r = await fetch('wersja.txt?' + Date.now(), {cache: 'no-store'});
